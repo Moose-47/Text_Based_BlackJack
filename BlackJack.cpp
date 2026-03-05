@@ -268,6 +268,17 @@ private:
             }
         }       
     }
+    void resetGame()
+    {
+        playerCredits = 1000;
+        handNumber = 1;
+        playerHand.cardCount = 0;
+        splitHand.cardCount = 0;
+        dealerHand.cardCount = 0;
+        playerHand.isSplit = false;
+        initializeDeck();
+    }
+
 public:
     Game() : playerCredits(1000), deckIndex(0), handNumber(1)
     {
@@ -275,72 +286,90 @@ public:
     }
     void play()
     {
-        while (playerCredits > 0)
+        char playAgain = 'Y';
+
+        while (toupper(playAgain) == 'Y')
         {
-            std::cout << "\nPlaying hand " << handNumber << std::endl;
-            std::cout << "\nYou have " << playerCredits << " credits. Enter a minimum bet of 50 credits: ";
-            int bet;
-            std::cin >> bet;
-            inputValidation(bet);
+            resetGame();
 
-            if (bet > playerCredits)
+            while (playerCredits > 0)
             {
-                std::cout << "Invalid bet. Please try again.\n";
-                continue;               
-            }
-            if (bet < 50 && playerCredits >= 50)
-            {
-                std::cout << "Invalid bet. Please try again.\n";
-                continue;
-            }
-            if (playerCredits < 50 && bet < playerCredits)
-            {
-                std::cout << "Invalid bet. Due to lack of chips you must go all in.\n";
-                continue;
-            }
+                std::cout << "\nPlaying hand " << handNumber << std::endl;
+                std::cout << "\nYou have " << playerCredits << " credits. Enter a minimum bet of 50 credits: ";
+                int bet;
+                std::cin >> bet;
+                inputValidation(bet);
 
-            playerHand.cardCount = 0;
-            splitHand.cardCount = 0;
-            dealerHand.cardCount = 0;
-            playerHand.isSplit = false;
+                if (bet > playerCredits)
+                {
+                    std::cout << "Invalid bet. Please try again.\n";
+                    continue;
+                }
+                if (bet < 50 && playerCredits >= 50)
+                {
+                    std::cout << "Invalid bet. Please try again.\n";
+                    continue;
+                }
+                if (playerCredits < 50 && bet < playerCredits)
+                {
+                    std::cout << "Invalid bet. Due to lack of chips you must go all in.\n";
+                    continue;
+                }
 
-            playerHand.bet = bet;
-            playerHand.cards[playerHand.cardCount++] = dealCard(); //These 4 lines of code are the initial dealing of the player cards and dealers card
-            dealerHand.cards[dealerHand.cardCount++] = dealCard();
-            playerHand.cards[playerHand.cardCount++] = dealCard();
-            dealerHand.cards[dealerHand.cardCount++] = dealCard();
-            
-            displayHand("Dealer", dealerHand, true);
-            playerTurn(playerHand);
+                playerHand.cardCount = 0;
+                splitHand.cardCount = 0;
+                dealerHand.cardCount = 0;
+                playerHand.isSplit = false;
 
-            if (playerHand.isSplit)
-            {
-                std::cout << "\nPlaying original hand:\n";
+                playerHand.bet = bet;
+                playerHand.cards[playerHand.cardCount++] = dealCard(); //These 4 lines of code are the initial dealing of the player cards and dealers card
+                dealerHand.cards[dealerHand.cardCount++] = dealCard();
+                playerHand.cards[playerHand.cardCount++] = dealCard();
+                dealerHand.cards[dealerHand.cardCount++] = dealCard();
+
+                displayHand("Dealer", dealerHand, true);
                 playerTurn(playerHand);
 
-                std::cout << "\nPlaying split hand:\n";
-                playerTurn(splitHand);  
+                if (playerHand.isSplit)
+                {
+                    std::cout << "\nPlaying original hand:\n";
+                    playerTurn(playerHand);
 
-                dealerTurn();
+                    std::cout << "\nPlaying split hand:\n";
+                    playerTurn(splitHand);
 
-                std::cout << "\nFirst hand total: " << calculateHandValue(playerHand) << std::endl;
-                std::cout << "Dealer hand total: " << calculateHandValue(dealerHand) << std::endl;
-                finishRound(playerHand);
+                    dealerTurn();
 
-                std::cout << "\nSplit hand total: " << calculateHandValue(splitHand) << std::endl;
-                std::cout << "Dealer hand total: " << calculateHandValue(dealerHand) << std::endl;
-                finishRound(splitHand, true);                  
-            }
-            else if (!playerHand.isSplit)
-            {
-                dealerTurn();
-                finishRound(playerHand);             
-            }
+                    std::cout << "\nFirst hand total: " << calculateHandValue(playerHand) << std::endl;
+                    std::cout << "Dealer hand total: " << calculateHandValue(dealerHand) << std::endl;
+                    finishRound(playerHand);
+
+                    std::cout << "\nSplit hand total: " << calculateHandValue(splitHand) << std::endl;
+                    std::cout << "Dealer hand total: " << calculateHandValue(dealerHand) << std::endl;
+                    finishRound(splitHand, true);
+                }
+                else if (!playerHand.isSplit)
+                {
+                    dealerTurn();
+                    finishRound(playerHand);
+                }
                 std::cout << "\nEnd of round.\n";
                 shuffleDeck();
                 handNumber++;
+            }
+
+            std::cout << "\nGame Over. 0 Credits remaining" << std::endl;
+            // Ask if the player wants to play again
+            std::cout << "Play again? (Y/N): ";
+            std::cin >> playAgain;
+            while (std::cin.fail() || (toupper(playAgain) != 'Y' && toupper(playAgain) != 'N'))
+            {
+                std::cin.clear();
+                std::cin.ignore(256, '\n');
+                std::cout << "Invalid input. Please enter Y or N: ";
+                std::cin >> playAgain;
+            }
         }
-        std::cout << "Game over! You ran out of credits." << std::endl;
     }
 };
 int main()

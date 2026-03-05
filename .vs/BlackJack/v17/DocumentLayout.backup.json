@@ -1,9 +1,9 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\Dylan\\OneDrive\\Desktop\\School Stuff\\Past Terms\\Term 2\\VGP122 - Programming Fundamentals 1\\VGP122_A01_Dixon_Dylan\\",
+  "WorkspaceRootPath": "C:\\Users\\Dylan\\OneDrive\\Desktop\\BlackJack\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{552ED075-1705-4456-8860-6270FCD18B80}|BlackJack.vcxproj|C:\\Users\\Dylan\\OneDrive\\Desktop\\School Stuff\\Past Terms\\Term 2\\VGP122 - Programming Fundamentals 1\\VGP122_A01_Dixon_Dylan\\BlackJack.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "AbsoluteMoniker": "D:0:0:{552ED075-1705-4456-8860-6270FCD18B80}|BlackJack.vcxproj|C:\\Users\\Dylan\\OneDrive\\Desktop\\BlackJack\\BlackJack.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{552ED075-1705-4456-8860-6270FCD18B80}|BlackJack.vcxproj|solutionrelative:BlackJack.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     }
   ],
@@ -20,13 +20,13 @@
               "$type": "Document",
               "DocumentIndex": 0,
               "Title": "BlackJack.cpp",
-              "DocumentMoniker": "C:\\Users\\Dylan\\OneDrive\\Desktop\\School Stuff\\Past Terms\\Term 2\\VGP122 - Programming Fundamentals 1\\VGP122_A01_Dixon_Dylan\\BlackJack.cpp",
+              "DocumentMoniker": "C:\\Users\\Dylan\\OneDrive\\Desktop\\BlackJack\\BlackJack.cpp",
               "RelativeDocumentMoniker": "BlackJack.cpp",
-              "ToolTip": "C:\\Users\\Dylan\\OneDrive\\Desktop\\School Stuff\\Past Terms\\Term 2\\VGP122 - Programming Fundamentals 1\\VGP122_A01_Dixon_Dylan\\BlackJack.cpp",
+              "ToolTip": "C:\\Users\\Dylan\\OneDrive\\Desktop\\BlackJack\\BlackJack.cpp",
               "RelativeToolTip": "BlackJack.cpp",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABoAAAA8AAAAAAAAAA==",
+              "ViewState": "AgIAABEBAAAAAAAAAAAAAB8BAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2025-10-04T01:32:44.543Z",
+              "WhenOpened": "2025-01-24T15:31:37.645Z",
               "EditorCaption": ""
             }
           ]
